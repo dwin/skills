@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Coordinate work done by other agents. Brief each worker, track lanes in a ledger, verify what workers report, and stay reachable until every lane is done. Use when delegating a task to another agent or model, when running two or more lanes of work in parallel, or when the user assigns models to roles such as implementer and reviewer.
+description: Coordinate work done by other agents. Brief each worker, track lanes in a ledger, verify what workers report, and stay reachable until every lane is done. Use when delegating a task to another agent or model, when running two or more lanes of work in parallel, or when the user assigns models to roles such as implementer or a named independent reviewer.
 ---
 
 # Swarm
@@ -78,10 +78,22 @@ implementer, which already holds the context. Every review gets a fresh
 worker, and so does a lane whose implementer failed twice or ran out of
 context.
 
-**Models come from the roles table.** Read
+**Role, model, and effort resolution.** Read
 [references/roles.md](references/roles.md) and `~/.config/swarm/local.md`
-when it exists. A role-to-model assignment the user states in the thread
-overrides both: write it to the ledger and apply it to every later kickoff.
+when it exists. Precedence: an explicit role, model, provider, or effort the
+user states in the thread overrides `~/.config/swarm/local.md`, which overrides
+[references/roles.md](references/roles.md). Check the host's available models
+and effort options before dispatching, write active assignments to the ledger
+when there is one, and apply them to every later kickoff.
+
+**Privacy-gated models.** When the user specifies an approved model or provider
+as a privacy condition, verify the effective provider and model for the
+worker that will read the data. Start it with an empty history and a brief
+that contains no private content. Release the input only after trusted
+runtime metadata confirms the approved reader. A catalog entry, requested
+model, separate probe run or worker self-report cannot establish which model
+serves this run. If the host cannot verify the reader before access, report
+the limitation and keep the input local.
 
 ## Keep a ledger
 
@@ -135,6 +147,23 @@ Start one lane first. Fan out after its first report shows the kickoff works:
 the worker reached the workspace, could run commands, and understood done. A
 flawed kickoff then costs one worker.
 
+### Single named architecture or design reviewer
+
+When the user asks for a single named independent reviewer (such as an
+architecture or design review) with no code changes:
+
+- brief the reviewer with the **proposal** (inline summary or exact paths to
+  read), settled decisions and constraints, and the **open questions** it must
+  answer;
+- pass the resolved role, model, and effort, and include the read-only line
+  ("Read and review only. Do not edit files, branches, or PRs. Redact secrets
+  in anything you quote.");
+- omit workspace checkout, head SHA, and build or test completion commands when
+  no branch diff exists; ask instead for answers to each open question,
+  concrete risks and trade-offs, and a clear recommendation with evidence;
+- keep no ledger for a single foreground review, while still applying the
+  model/effort check and privacy-gated model rules.
+
 ## Let workers talk on two channels
 
 - **Implementer and its reviewer.** The lane owns its review loop. An
@@ -165,7 +194,16 @@ A worker's report is a claim. Before you mark a lane done, apply
 `verifying-claims`: observe the lane's head, its PR state when it has one, and
 the output of its completion command, run in the lane's own workspace. Read
 the lane's diff against its scope and the settled decisions, and send back
-anything that crossed either. Then update the ledger and tell the user.
+anything that crossed either. For a read-only proposal or architecture review
+with no branch diff, verify that the reviewer stayed read-only and answered
+the open questions against the stated constraints.
+
+Check the worker's **effective model and effort** whenever the host exposes
+them (tool response metadata, thread or task status, CLI output headers, or
+session logs), and report them alongside what was requested. When the host does
+not expose effective effort (or model), report what was requested and mark it
+explicitly as unverified — never claim unobservable effort was verified. Then
+update the ledger when there is one and tell the user.
 
 ## Stay reachable, stay quiet
 
@@ -205,6 +243,11 @@ token, or connector, try the other routes the thread names.
 
 Recover without asking, and report each substitution. After two recoveries on
 one lane, stop it and report.
+
+Never substitute another model on capacity, rate limit, or availability
+failures when an approved model or provider is a privacy condition (or the user
+pinned a model with no fallback): stop and report without sending private
+content to a fallback.
 
 ## Stop
 

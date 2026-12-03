@@ -6,6 +6,7 @@ Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://g
 
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.
 - **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.
+- **Search for existing issues**: `glab issue list --all --search "<terms>"`. Run it for the configured project using several phrasings, and read closed matches to tell finished work from a rejection or duplicate.
 - **List issues**: `glab issue list -O json` with appropriate `--label` filters.
 - **Comment on an issue**: `glab issue note <number> --message "..."`. GitLab calls comments "notes".
 - **Apply / remove labels**: `glab issue update <number> --label "..."` / `--unlabel "..."`. Multiple labels can be comma-separated or by repeating the flag.
@@ -28,7 +29,7 @@ Unlike GitHub, GitLab numbers issues and MRs separately, so `#42` is unambiguous
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitLab issue.
+For a work ticket, search first as in **Search for existing issues** above, and reuse a matching issue instead of creating another. Otherwise create a GitLab issue.
 
 ## When a skill says "fetch the relevant ticket"
 

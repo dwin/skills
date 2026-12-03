@@ -1,6 +1,6 @@
 ---
 name: setup-dwin-skills
-description: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.
+description: Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, domain doc layout, and project instruction routing. Run once before first use of the other engineering skills.
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker** — where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels** — the strings used for the five canonical triage roles
 - **Domain docs** — where `CONTEXT.md` and ADRs live, and the consumer rules for reading them
+- **Project instruction routing** — a compact `## Agent skills` block in the repo's host instructions (`AGENTS.md` or `CLAUDE.md`) pointing to `docs/agents/*.md` with concrete workflow cues
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -21,19 +22,19 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 Look at the current repo to understand its starting state. Read whatever exists; don't assume:
 
 - `git remote -v` and `.git/config` — is this a GitHub repo? Which one?
-- `AGENTS.md` and `CLAUDE.md` at the repo root — does either exist? Is there already an `## Agent skills` section in either?
+- `AGENTS.md` and `CLAUDE.md` at the repo root — does either exist? Is either a symlink to the other, or an import/forwarding stub (e.g. `@AGENTS.md`, `@CLAUDE.md`, or a pointer line)? Is there already an `## Agent skills` section (and any repo-specific customizations inside it) in either? Stay within this repo — never inspect or edit global instruction files.
 - `CONTEXT.md` and `CONTEXT-MAP.md` at the repo root
 - `docs/adr/` and any `src/*/docs/adr/` directories
-- `docs/agents/` — does this skill's prior output already exist?
+- `docs/agents/` — does this skill's prior output already exist, including any user customizations to preserve?
 - `.scratch/` — sign that a local-markdown issue tracker convention is already in use
-- Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
+- Installed skills — is `triage` installed (a `triage` skill folder alongside this one, or `triage` in your available skills)? This decides whether Section B runs at all. Is `rollout` installed, and does this repo deploy, apply infrastructure, or change live runtime behavior? This decides whether to include the post-merge rollout cue.
 - Monorepo signals — a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. Present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order — one section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo, host instructions when one canonical file is already clear).
 
 **Section A — Issue tracker.**
 
@@ -60,26 +61,31 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** — a root `CONTEXT-MAP.md` pointing to per-context `CONTEXT.md` files — only when exploration found monorepo signals. Then confirm which layout they want.
 
+**Host instructions (only if unsettled).** Skip when a single host file exists or a symlink/import already designates one canonical source.
+
+- If neither `AGENTS.md` nor `CLAUDE.md` exists, ask which one to create — don't pick for them.
+- If both exist as separate, independent files and neither already has an `## Agent skills` section, recommend one canonical file (the one holding the repo's primary shared instructions, defaulting to `AGENTS.md` when equal) plus a minimal one-line pointer in the other, and confirm.
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
 
-- The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
+- The `## Agent skills` block (or in-place update preserving any existing user customizations) for the canonical host file, plus any minimal routing pointer proposed for a second independent host file (see step 4 for selection rules)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed), calling out any preserved customizations on a rerun
 
 Let them edit before writing.
 
 ### 4. Write
 
-**Pick the file to edit:**
+**Pick and update host instruction files (`AGENTS.md` / `CLAUDE.md`):**
 
-- If `CLAUDE.md` exists, edit it.
-- Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create — don't pick for them.
+- **Only one exists** — edit that file in place. Never create the other.
+- **Both already share guidance** — edit the repo-local target of the symlink, an existing Claude import such as `@AGENTS.md`, or an explicit instruction to read the other file. Preserve the link or forwarding file. If a symlink resolves outside the repo, leave its target alone and use a repo-local location the user selects.
+- **Both exist as separate, independent files** — keep one canonical `## Agent skills` block (in the file that already owns it, or the canonical file confirmed with the user) and never duplicate the full block into both. If the secondary file does not already point to the canonical file, add at most a minimal one-line pointer (for example, `See the "Agent skills" section in AGENTS.md for issue tracker, domain docs, and workflow routing.`, or `@AGENTS.md` in a Claude file that already uses imports) once confirmed in step 3. If both files already carry an `## Agent skills` block, offer to consolidate into the canonical file and replace the duplicate with that minimal pointer while preserving unique user lines.
+- **Neither exists** — create only the single file the user chose (`AGENTS.md` or `CLAUDE.md`); don't pick for them.
+- **Repo scope only** — edit only repo-local files; never edit global host files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, etc.).
 
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa) — always edit the one that's already there.
-
-If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
+If an `## Agent skills` block already exists in the canonical file, update its managed subsections in place rather than appending a duplicate. Preserve surrounding sections and keep any user-added notes or repo-specific rules inside `## Agent skills`.
 
 The block:
 
@@ -88,7 +94,9 @@ The block:
 
 ### Issue tracker
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[One-line summary of where issues are tracked.] Before filing a ticket, follow `docs/agents/issue-tracker.md` to search for the same problem and reuse the canonical ticket when one already covers the requested outcome.
+
+To split a plan into sequenced tickets, the user can invoke `to-tickets`.
 
 ### Triage labels
 
@@ -97,13 +105,28 @@ The block:
 ### Domain docs
 
 [one-line summary of layout — "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+
+### Post-merge checks
+
+On an authorized request to follow or verify a post-merge deploy, apply, or runtime change, use the `rollout` skill and verify the live target, running revision, and observed behavior.
+
+### Reviews and drafts
+
+- For a named independent reviewer, use `swarm` with the requested model and effort. Report which settings the host confirmed.
+- When the user requests an editable draft in a named app, save it as a draft there. Sending or publishing requires its own authorization.
 ```
 
-Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
+Routing rules for this block:
+
+- Reference repo-local `docs/agents/*.md` paths only — never hardcode paths into an installed plugin or global skills directory, and do not copy tracker CLI commands or a full skill catalog into host files.
+- Never instruct agents to auto-invoke user-only skills (`to-tickets`, `triage`, `to-spec`, `implement`, etc.). Keep ordinary single-issue requests on `docs/agents/issue-tracker.md`, and distinguish the manual `to-tickets` command for splitting a plan or spec into sequenced tickets.
+- Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, omit both.
+- Include the `### Post-merge checks` sub-block only when `rollout` is installed and appropriate for this repo (it deploys, applies infrastructure, or changes live runtime behavior). Omit it otherwise.
+- Include only the review and draft cues that the project uses. The reviewer cue requires `swarm`. Merge cues with existing instructions for the same workflow.
 
 When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
 
-Then write the docs files using the seed templates in this skill folder as a starting point:
+Then write the docs files using the seed templates in this skill folder as a starting point (on a rerun where the user is not switching trackers or restarting from scratch, preserve existing user edits such as custom tracker notes, a flipped `PRs as a request surface` flag, or custom label overrides):
 
 - [issue-tracker-github.md](./issue-tracker-github.md) — GitHub issue tracker
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md) — GitLab issue tracker
@@ -111,8 +134,8 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [triage-labels.md](./triage-labels.md) — label mapping (only if `triage` is installed)
 - [domain.md](./domain.md) — domain doc consumer rules + layout
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+For "other" issue trackers, record the configured project, how to search it for existing work, and how to read and create a ticket using the user's workflow.
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later — re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` and the `## Agent skills` block directly later — re-running this skill is only necessary if they want to switch issue trackers, refresh routing cues, or restart from scratch.

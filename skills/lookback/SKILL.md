@@ -136,12 +136,37 @@ List the changes, sorted by how many sessions showed the pattern. For each:
   CI check, a test, and only then a written rule.
 
 Count a pattern only when it shows up in more than one session. A preference
-stated once, or stated once and contradicted later, is noise. When an existing
-skill already covers a pattern and did not load, the change is to that
-skill's description, as `retro` describes. A skill only the user can type
-is the exception, because no description makes it load by itself: suggest
-that the user type it, or that a skill the agent does load tell them it
-exists.
+stated once, or stated once and contradicted later, is noise.
+
+Before you propose a change, find what already owns the behavior: the skill,
+instruction, or check whose job it is. Read it and the references it links,
+compare them with what the sessions show, and mark each change as one of:
+
+- **Covered**: name the owner and keep the count as a recurring request.
+  Recommend a trigger or enforcement change only when the sessions show a
+  concrete failure, following `retro`.
+- **Partial**: the owner covers the workflow and misses a step. The change
+  is that one step, added to the owner.
+- **Gap**: nothing owns it. Only a gap gets a new skill, rule, or
+  automation.
+
+Name the owner for a covered or partial change.
+
+A claim that a skill should have loaded and did not needs more than a count.
+A high count shows the situation is common, not that the trigger failed.
+Where a cheap check settles them, establish two things first:
+
+- **Whether it can load by itself.** A skill only the user can type, marked
+  by `disable-model-invocation: true`, `allow_implicit_invocation: false`, or the
+  host's equivalent, never loads by itself, and no description changes that.
+  Suggest that the user type it, or that a skill the agent does load tell
+  them it exists.
+- **Whether it existed then.** Compare the skill's first commit or install
+  date with the dates of the sessions that show the pattern. Sessions from
+  before it existed are not misses: count them apart.
+
+When a check costs too much, report the claim as unconfirmed and say what
+would settle it.
 
 Write the report through `unslop`, and give the user the general version
 here. Ask whether to keep a full version with evidence. On a yes, write it to

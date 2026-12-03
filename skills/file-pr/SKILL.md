@@ -42,7 +42,10 @@ easy to review. Prefer why the change matters over an inventory of edits.
    before creating the PR: look in the branch name, the commits, the task
    brief, and the tracker (through `docs/agents/issue-tracker.md` when
    present). Create a ticket when the user asked for one or repository
-   instructions call for it; otherwise ask which ticket applies.
+   instructions call for it; otherwise ask which ticket applies. Before
+   creating one, search the tracker as in
+   [search-before-create](../to-tickets/references/search-before-create.md),
+   and use the existing ticket when it covers this change.
 
 ## Choose a standalone PR or a stack
 

@@ -20,6 +20,10 @@ Cursor documentation and have not been run.
 - In the trial, `Task` workers shared the coordinator's checkout. Give each
   lane a workspace through `managing-workspaces` and put its path in the
   kickoff.
+- Check host output or metadata for the effective model and effort when
+  exposed; report unexposed effort as requested and unverified rather than
+  verified. For a private input with an approved reader, apply the
+  [pre-read verification rule](../SKILL.md#roles) to that worker.
 
 ## Be woken
 

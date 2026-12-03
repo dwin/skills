@@ -8,11 +8,12 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` — never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
+- Search existing work tickets with `rg -li -e '<term>' -e '<other phrasing>' --glob '**/issues/*.md' --hidden --no-ignore .scratch`. Read each matching file and its status. An absent `.scratch/` is an empty local tracker. If `.out-of-scope/` exists, check it for prior decisions.
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
 ## When a skill says "publish to the issue tracker"
 
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+For a work ticket, search first as in the conventions above, and reuse a matching file instead of creating another. Otherwise create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
 
 ## When a skill says "fetch the relevant ticket"
 
