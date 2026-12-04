@@ -43,7 +43,10 @@ is still unmerged. Record the merged SHA.
    change spans many components, count how many applied.
 3. **Observe the target.** Compare the version or revision now running with
    the merged SHA. For infrastructure, read the resource's actual state. For a
-   behavior, run the pre-merge check again against the deployed system.
+   behavior, run the pre-merge check again against the deployed system. For an
+   incident fix, exercise the original failure condition on the deployed
+   revision. Use a read-only observation or an authorized test transaction
+   when replaying the original request would repeat a side effect.
 4. **After a failed or timed-out apply, look before rerunning.** Objects can
    exist on the server after the client gave up. Read what exists, then
    propose the rerun, the fix, or the revert.
@@ -57,3 +60,9 @@ State the three states separately, each with its evidence:
 - live: the version or behavior observed on the target.
 
 List what you could not observe as unverified.
+
+When the user asked for or authorized a tracker update, write it on the
+canonical ticket, not a duplicate. Give the source evidence (pull request,
+SHA, and run), the last failing lookup with its result after the deploy, the
+checks still unresolved, and any reference the user supplied. Leave the
+ticket open while the observed failure is unverified.

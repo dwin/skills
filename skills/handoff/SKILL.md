@@ -26,6 +26,11 @@ Capture the state needed to resume without repeating decisions:
 - Outstanding findings, dependencies, owners, and any running monitor or review
   that the next session must reattach to or replace.
 
+When the user authorized an update to the linked issue, record there the
+review verdict and the dependency or release gate that remains. For a change
+someone must see working, also name the exact preview or build and the
+interaction that shows it.
+
 Label observations with their time or revision. Tell the receiving agent which
 mutable state to refresh before acting, especially the PR head, remote checks,
 worktree changes, and coordinator ownership. A handoff preserves the task and

@@ -67,6 +67,12 @@ older instances still running during a staged deployment. While any of them
 depends on the old interface, keep it, or ask the user to approve the breaking
 change.
 
+Before removing the old interface, check the readiness signals that apply:
+callers here and in other repositories, deployments still running the old
+version, data and messages still in flight, live usage in logs or metrics over
+a window that covers its normal cycle, and earlier cleanup attempts such as a
+reverted removal or an open ticket, with the reason each one stopped.
+
 **Option: migrate every caller and delete the old interface in one change.**
 This leaves no shim and no period with two ways to do one thing. Use it only
 when the user asks for it, or agrees after you propose it. Propose it when all

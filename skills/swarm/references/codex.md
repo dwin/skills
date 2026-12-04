@@ -21,7 +21,10 @@ documentation.
 
 The documented models are OpenAI's. For another family, run an installed CLI
 such as `claude -p` or `cursor-agent -p`, or use an MCP tool that calls other
-models.
+models. Check session or CLI output for the effective model and effort when
+exposed; mark unexposed effort as requested and unverified rather than
+verified. When an approved model is a privacy condition, verify the route
+before passing private content and never fall back to an unapproved model.
 
 ## Be woken
 

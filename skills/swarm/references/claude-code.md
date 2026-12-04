@@ -26,7 +26,13 @@ first route that works:
 2. an MCP tool that calls other models.
 
 With neither, use a fresh-context Claude worker and report that the review was
-same-family.
+same-family — except when an approved model is a privacy condition, in which
+case stop and report without sending private content to a fallback.
+
+Check returned tool metadata or CLI output headers for the effective model and
+effort when exposed. Passing a model or effort flag records what was requested;
+if the host or CLI does not expose effective effort, report it as unverified
+rather than claiming it was verified.
 
 ## Be woken
 

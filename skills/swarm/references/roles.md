@@ -1,9 +1,12 @@
 # Roles
 
-Default model for each role, in order of preference. The first model the host
-can reach is the one to use. When the host offers neither, use its closest
-model from the same family and name it in the ledger. A table the user states in the thread overrides
-this file.
+Default model and effort for each role, in order of preference. Resolution
+order: an explicit model, provider, or effort the user states in the thread
+overrides `~/.config/swarm/local.md`, which overrides this file. For an
+unassigned role, use the first available default, or its closest available
+model in the same family, and record the choice. If a named reviewer is
+unavailable, report it and use a substitute only when authorized. For an
+approved private reader, follow the [pre-read check](../SKILL.md#roles).
 
 | Role                     | First choice      | Then          | Effort |
 | ------------------------ | ----------------- | ------------- | ------ |
@@ -14,9 +17,12 @@ this file.
 | Bulk analysis            | Claude Haiku 5.5  | GPT-6.1 Terra | low    |
 
 **Reviewer.** Pick from a different model family than the implementer: GPT-6.1
-Sol for a Claude implementer, Claude Opus 5.5 for a GPT implementer. When no
-other family is reachable, use the implementer's family with a fresh context
-and say the review was same-family.
+Sol for a Claude implementer, Claude Opus 5.5 for a GPT implementer. For a
+named independent architecture or design reviewer, use the model and effort the
+user requested (or fall back to `Planner, second opinion` when no model is
+named). When no other family is reachable and no privacy condition restricts
+the model, use the implementer's family with a fresh context and say the review
+was same-family.
 
 **Bulk analysis** is classifying, extracting, or summarizing at volume. Run a
 small calibration batch before the full run, and drop a model that stalls or

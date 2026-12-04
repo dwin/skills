@@ -13,10 +13,11 @@ agent's own subagent tool for short foreground work on your own model family.
 ## Start a worker
 
 - Call `orchestrator_capabilities` once before the first `delegate_task`. It
-  lists the providers, models, and options this machine offers.
+  lists the providers, models, and effort or other options this machine offers.
 - `delegate_task` starts one worker from the task text alone, so the kickoff
-  must be complete. Set `role`, the `target` model and options, and
-  `isolation: "worktree"` when the lane needs its own checkout.
+  must be complete. Set `role`, the `target` model and `options` (including
+  requested effort when supported), and `isolation: "worktree"` when the lane
+  needs its own checkout.
 - With the default `isolation: "shared"`, the worker's shell starts in your
   checkout. When its workspace is somewhere else, such as a Rift or a path the
   user named, put the absolute path first in the kickoff and tell the worker
@@ -28,6 +29,14 @@ agent's own subagent tool for short foreground work on your own model family.
 - A worker on another machine takes that machine's `environmentId` in
   `target`.
 - Keep each `taskId` and thread in the ledger.
+- Check returned task or thread metadata (`delegate_task`, `task_status`, or
+  `t3_thread_read`) for the effective model and options when available. If the
+  host does not expose effective effort, report the requested effort as
+  unverified rather than claiming it was verified.
+- For private data with an approved reader, apply the pre-read check in
+  [Swarm](../SKILL.md#roles) to the actual child run. `orchestrator_capabilities`
+  lists the available choices. The requested `model` with a null
+  `executedModel` leaves the running model unverified.
 
 ## Be woken
 

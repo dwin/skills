@@ -51,7 +51,8 @@ application ships and calls the exact function in question.
    process shutdown. Follow what a symbol search misses: the JSON an API
    returns, a database column, a wire format, a second language reading the
    same bytes, a feature flag, configuration, and code several hops
-   downstream.
+   downstream. When the change removes something, also run the removal
+   readiness checks in `refactor`'s "Change an interface" section.
 4. **Weigh each risk.** Give each one a likelihood and a cost. Keep the risks
    you confirmed, and list the ones you checked and cleared separately. Cite a
    real `file:line` for every claim. A search that finds nothing is an
