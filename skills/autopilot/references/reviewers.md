@@ -42,8 +42,10 @@ your conclusions. Give it:
   Behavior finding only when a command it ran shows the failure;
 - the reporting bar: report a correctness or robustness finding only when it
   names a trigger reachable in the current code (the caller, input,
-  configuration, or deploy state that reaches the failure), and leave out
-  problems that need a caller, input, or change that does not exist yet.
+  configuration, or deploy state that reaches the failure, or for
+  documentation and instructions a reader or agent following the text), and
+  leave out problems that need a caller, input, or change that does not exist
+  yet. A missing requirement is reported with the workflow that needs it.
   Mark style, naming, structure, and hardening suggestions that remove no
   reachable failure as non-blocking nits, unless a documented repository
   standard requires them;

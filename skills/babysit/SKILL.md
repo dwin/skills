@@ -42,11 +42,14 @@ the change.
 Never add a construct whose only effect is to satisfy a reviewer: no hardcoded
 "unchanged" summary jobs, no grep guards, no defensive branches for conditions
 the code cannot reach. When a finding has no reachable failure case, refute it
-with evidence instead of implementing it.
+with evidence instead of implementing it, unless a required standard or the
+escalation rule below applies.
 
 A failure is reachable when you can name its trigger: the caller, input,
-configuration, or deploy state in the current code that produces it. A caller
-or change that does not exist yet is not a trigger. Weigh how often real use
+configuration, or deploy state in the current code that produces it. For
+documentation and agent instructions, it is a reader or agent following the
+text in an existing workflow. A caller or change that does not exist yet is
+not a trigger. Weigh how often real use
 produces the trigger against what the failure breaks. A rare trigger with
 bounded impact earns only a small, local fix, and a severe one (security,
 money, data loss) earns a fix even when rare. When an untrusted party controls

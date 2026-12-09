@@ -76,7 +76,7 @@ A review is **read-only**. Open every prompt with: "Read the code and run checks
 
 When your own brief rules out sub-agents, as a reviewer started by another agent usually is, run the Standards axis, then Spec, then Behavior yourself and report them under the same three headings.
 
-Every prompt also carries the **reporting bar**, which binds you too: "A correctness or robustness claim names its trigger, the caller, input, configuration, or deploy state in the current code that reaches the problem, and how often real use produces it. Leave out problems that need a caller, input, or change that does not exist yet. Style, naming, structure, smell, and hardening findings that remove no reachable failure are non-blocking unless a documented standard makes them hard violations. Suggest the smallest fix that removes the failure; propose an abstraction, option, or defensive branch only when a smaller change cannot."
+Every prompt also carries the **reporting bar**, which binds you too: "A correctness or robustness claim names its trigger, the caller, input, configuration, or deploy state in the current code that reaches the problem (for documentation and instructions, a reader or agent following the text), and how often real use produces it. Leave out problems that need a caller, input, or change that does not exist yet. A missing requirement is reported with the workflow that needs it. Style, naming, structure, smell, and hardening findings that remove no reachable failure are non-blocking unless a documented standard makes them hard violations. Suggest the smallest fix that removes the failure; propose an abstraction, option, or defensive branch only when a smaller change cannot."
 
 **Standards sub-agent prompt** — include:
 
