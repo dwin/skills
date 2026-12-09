@@ -90,22 +90,56 @@ current head's source, deduplicate across reviewers, then give it exactly one
 **disposition**:
 
 - **Fix**: you can state the failure it causes, as concrete input or state
-  that leads to a wrong result. Make the smallest change that removes that
-  failure, and add a test when the repository tests that behavior.
-- **Refute**: the failure cannot happen, or the claim is wrong. Cite the code
-  path, test, or documentation that shows it.
-- **Defer**: the problem is real but outside this PR's goal. Report it to the
-  user, without changing code.
+  that leads to a wrong result, and its trigger passes the test below. Make
+  the smallest change that removes that failure, and add a test when the
+  repository tests that behavior.
+- **Refute**: the failure cannot happen, the claim is wrong, or the finding
+  states no failure at all. Cite the code path, test, or documentation that
+  shows it.
+- **Defer**: the problem is real but outside this PR's goal, or reachable but
+  too rare and minor to justify the fix it needs. Report it to the user,
+  without changing code.
 - **Ask**: the finding concerns security, privacy, authentication or
   authorization, billing, data loss or retention, a migration or schema, or
-  concurrency, and you would otherwise refute or defer it. Put the finding,
-  your evidence, and your recommendation to the user, and continue with the
-  other findings. A similar finding dismissed on an earlier PR does not
-  settle this one.
+  concurrency, states a failure, and you would otherwise refute or defer it.
+  Put the finding, your evidence, and your recommendation to the user, and
+  continue with the other findings. A similar finding dismissed on an earlier
+  PR does not settle this one.
 
-Scope is the PR's stated goal. A fix that needs new abstractions, options, or
-defensive branches for unreachable states is a sign the finding should be
-refuted or deferred. Follow `babysit`'s rule on fixing real defects only.
+### Reachability and likelihood
+
+Before a Fix, name the finding's **trigger**: the caller, input,
+configuration, or deploy state in the current code that drives execution to
+the failure, traced from a real entry point such as a route, job, consumer,
+CLI, or public API. Then weigh how often real use produces that trigger
+against what the failure breaks:
+
+- **Reachable and likely**, or reachable with severe impact (security, money,
+  data loss or corruption) even when rare: Fix. Input an untrusted party
+  controls counts as likely.
+- **Reachable but rare, with bounded impact**, such as a noisy log, a retried
+  request, or a degraded message: Fix when the change is small and local,
+  otherwise Defer and say how rare it is.
+- **Unreachable**: upstream validation, the types, or every existing caller
+  rules the state out. Refute, citing what rules it out. A caller, input, or
+  refactor that does not exist yet is not a trigger.
+- **No failure**: naming, style, a structure the reviewer prefers, or
+  hardening with no trigger. Refute it as a preference, unless a documented
+  repository standard requires it.
+
+Size the fix to the failure. When the proposed fix adds an abstraction,
+option, configuration flag, retry, validation layer, or defensive branch,
+look for a smaller change that removes the same failure, and refute the
+finding when the only failure the larger fix removes is unreachable.
+
+Reviewers differ in how much they report. GPT-6.2 models such as Sol and
+Astra tend to present plausible hypotheticals and hardening as defects, and to
+propose fixes larger than the failure. Apply the trigger test to every
+finding from every reviewer, and judge each on its trigger rather than its
+source: a finding with a trigger you can name stands, whoever raised it.
+
+Scope is the PR's stated goal. Follow `babysit`'s rule on fixing real defects
+only.
 Pass refutations to the local reviewer in the next round's reconciliation. If
 it contests with new evidence, re-evaluate. If the disagreement survives one exchange,
 keep your position and list it in the report. When a finding recurs after a

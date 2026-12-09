@@ -40,9 +40,16 @@ your conclusions. Give it:
 - an instruction to run `code-review` if the skill is available to it,
   otherwise to review Standards, Spec, and Behavior itself, reporting a
   Behavior finding only when a command it ran shows the failure;
+- the reporting bar: report a correctness or robustness finding only when it
+  names a trigger reachable in the current code (the caller, input,
+  configuration, or deploy state that reaches the failure), and leave out
+  problems that need a caller, input, or change that does not exist yet.
+  Mark style, naming, structure, and hardening suggestions that remove no
+  reachable failure as non-blocking nits;
 - the output format: a list of findings, each with severity, `file:line`, the
-  failure it causes, the smallest fix, and for a Behavior finding the command
-  and its output.
+  failure it causes, its trigger and how often real use produces it, the
+  smallest fix that removes the failure, and for a Behavior finding the
+  command and its output.
 
 Keep the brief to those facts. Where you suspect problems, what you fixed
 since the last round, and what earlier rounds found all wait for
