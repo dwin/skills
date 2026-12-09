@@ -48,9 +48,9 @@ your conclusions. Give it:
   reachable failure as non-blocking nits, unless a documented repository
   standard requires them;
 - the output format: a list of findings, each with severity, `file:line`, the
-  failure it causes, its trigger and how often real use produces it, the
-  smallest fix that removes the failure, and for a Behavior finding the
-  command and its output.
+  failure it causes with its trigger and how often real use produces it (or,
+  for a standards breach, the rule it breaks), the smallest fix, and for a
+  Behavior finding the command and its output.
 
 Keep the brief to those facts. Where you suspect problems, what you fixed
 since the last round, and what earlier rounds found all wait for
@@ -71,4 +71,5 @@ reviewer's session, start a second reviewer and give it the blind report along
 with the earlier findings.
 
 A round is clean when every finding from the blind report and the
-reconciliation has a disposition and every Fix is made.
+reconciliation has a disposition, every Fix is made, and no Ask is
+unanswered.

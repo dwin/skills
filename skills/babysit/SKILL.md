@@ -36,7 +36,9 @@ objective, stop once that current-head condition is met.
 
 ## Fix real defects only
 
-A finding earns a code change only when you can state the failure it causes.
+A finding earns a code change only when you can state the failure it causes,
+or when a changed line breaks a documented repository standard that requires
+the change.
 Never add a construct whose only effect is to satisfy a reviewer: no hardcoded
 "unchanged" summary jobs, no grep guards, no defensive branches for conditions
 the code cannot reach. When a finding has no reachable failure case, refute it
@@ -47,7 +49,8 @@ configuration, or deploy state in the current code that produces it. A caller
 or change that does not exist yet is not a trigger. Weigh how often real use
 produces the trigger against what the failure breaks. A rare trigger with
 bounded impact earns only a small, local fix, and a severe one (security,
-money, data loss) earns a fix even when rare. Prefer the smallest change that
+money, data loss) earns a fix even when rare. When an untrusted party controls
+the input, judge it as if they trigger it at will. Prefer the smallest change that
 removes the failure over the abstraction, option, or validation layer a
 reviewer proposes.
 
