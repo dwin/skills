@@ -58,7 +58,8 @@ local", "keep it draft", or "wait for approval".
    When step 2 brought in base commits, also have it check how they interact
    with this PR, even in files the PR does not touch. The
    step is done when a round on the current head is **clean**: every finding
-   has a disposition, every Fix is made, and no **Ask** is unanswered. Five rounds without
+   has a disposition, every Fix is made, and every **Ask** is answered and its
+   answer applied. Five rounds without
    converging means something structural is wrong: stop and report it.
 5. **Publish.** Push, then use `file-pr` to create or update the PR. Mark it
    ready for review.
@@ -110,20 +111,21 @@ current head's source, deduplicate across reviewers, then give it exactly one
 
 ### Reachability and likelihood
 
-Before a Fix, name the finding's **trigger**: the caller, input,
+Before a Fix for a failure, name the finding's **trigger**: the caller, input,
 configuration, or deploy state in the current code that drives execution to
 the failure, traced from a real entry point such as a route, job, consumer,
 CLI, or public API. Then weigh how often real use produces that trigger
 against what the failure breaks. For documentation and agent instructions,
 the trigger is a reader or agent following the text in an existing workflow,
-and the failure is the wrong action it leads to. These outcomes apply within
+and the failure is the wrong action it leads to. For a missing requirement,
+the trigger is the workflow the spec says must reach it. These outcomes apply within
 the PR's goal; a finding outside it is deferred, or asked about under the Ask
 rule.
 
 - **Reachable and likely**, or reachable with severe impact (security, money,
   data loss or corruption) even when rare: Fix. When an untrusted party
-  controls the input, judge likelihood as if they trigger it at will, and
-  judge impact the same way.
+  controls a prerequisite, judge that prerequisite as if they trigger it at
+  will, and weigh the others at their real likelihood.
 - **Reachable but rare, with bounded impact**, such as a noisy log, a retried
   request, or a degraded message: Fix when the change is small and local,
   otherwise Defer and say how rare it is.

@@ -73,5 +73,5 @@ reviewer's session, start a second reviewer and give it the blind report along
 with the earlier findings.
 
 A round is clean when every finding from the blind report and the
-reconciliation has a disposition, every Fix is made, and no Ask is
-unanswered.
+reconciliation has a disposition, every Fix is made, and every Ask is
+answered and its answer applied.

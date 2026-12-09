@@ -53,7 +53,8 @@ not a trigger. Weigh how often real use
 produces the trigger against what the failure breaks. A rare trigger with
 bounded impact earns only a small, local fix, and a severe one (security,
 money, data loss) earns a fix even when rare. When an untrusted party controls
-the input, judge it as if they trigger it at will. Prefer the smallest change that
+a prerequisite, judge that prerequisite as if they trigger it at will. For a
+missing requirement, the trigger is the workflow the spec says must reach it. Prefer the smallest change that
 removes the failure over the abstraction, option, or validation layer a
 reviewer proposes.
 
@@ -103,8 +104,8 @@ Repeat at a practical cadence while the PR remains open:
    - an infrastructure, runner, dependency, or unrelated failure;
    - ambiguous or outside the PR scope.
 4. When authorized to modify the branch, collect and deduplicate current
-   findings across reviewers before editing. Fix real in-scope issues as a
-   coherent batch and record each disposition with code or test evidence.
+   findings across reviewers before editing. Fix the in-scope issues that
+   "Fix real defects only" selects as a coherent batch and record each disposition with code or test evidence.
    Complete any requested local review before the next push, address its valid
    findings, and explicitly report an unavailable reviewer. Run focused
    validation plus repository-required checks, commit and push, then immediately
