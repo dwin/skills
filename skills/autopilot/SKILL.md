@@ -57,8 +57,9 @@ local", "keep it draft", or "wait for approval".
    findings, as Reviewers describes.
    When step 2 brought in base commits, also have it check how they interact
    with this PR, even in files the PR does not touch. The
-   step is done when a round on the current head is **clean**: no valid
-   in-scope finding is left without a fix. Five rounds without
+   step is done when a round on the current head is **clean**: every finding
+   has a disposition, every Fix is made, and every **Ask** is answered and its
+   answer applied. Five rounds without
    converging means something structural is wrong: stop and report it.
 5. **Publish.** Push, then use `file-pr` to create or update the PR. Mark it
    ready for review.
@@ -90,22 +91,64 @@ current head's source, deduplicate across reviewers, then give it exactly one
 **disposition**:
 
 - **Fix**: you can state the failure it causes, as concrete input or state
-  that leads to a wrong result. Make the smallest change that removes that
-  failure, and add a test when the repository tests that behavior.
-- **Refute**: the failure cannot happen, or the claim is wrong. Cite the code
-  path, test, or documentation that shows it.
-- **Defer**: the problem is real but outside this PR's goal. Report it to the
-  user, without changing code.
+  that leads to a wrong result, and its trigger passes the test below, or a
+  changed line breaks a documented repository standard that requires the
+  change rather than suggesting it. Make
+  the smallest change that removes that failure, and add a test when the
+  repository tests that behavior.
+- **Refute**: the failure cannot happen, the claim is wrong, or the finding
+  states no failure at all. Cite the code path, test, or documentation that
+  shows it.
+- **Defer**: the problem is real but outside this PR's goal, or reachable but
+  too rare and minor to justify the fix it needs. Report it to the user,
+  without changing code.
 - **Ask**: the finding concerns security, privacy, authentication or
   authorization, billing, data loss or retention, a migration or schema, or
-  concurrency, and you would otherwise refute or defer it. Put the finding,
-  your evidence, and your recommendation to the user, and continue with the
-  other findings. A similar finding dismissed on an earlier PR does not
-  settle this one.
+  concurrency, states a failure, and you would otherwise refute or defer it.
+  Put the finding, your evidence, and your recommendation to the user, and
+  continue with the other findings. A similar finding dismissed on an earlier
+  PR does not settle this one.
 
-Scope is the PR's stated goal. A fix that needs new abstractions, options, or
-defensive branches for unreachable states is a sign the finding should be
-refuted or deferred. Follow `babysit`'s rule on fixing real defects only.
+### Reachability and likelihood
+
+Before a Fix for a failure, name the finding's **trigger**: the caller, input,
+configuration, or deploy state in the current code that drives execution to
+the failure, traced from a real entry point such as a route, job, consumer,
+CLI, or public API. Then weigh how often real use produces that trigger
+against what the failure breaks. For documentation and agent instructions,
+the trigger is a reader or agent following the text in an existing workflow,
+and the failure is the wrong action it leads to. For a missing requirement,
+the trigger is the workflow the spec says must reach it. These outcomes apply within
+the PR's goal; a finding outside it is deferred, or asked about under the Ask
+rule.
+
+- **Reachable and likely**, or reachable with severe impact (security, money,
+  data loss or corruption) even when rare: Fix. When an untrusted party
+  controls a prerequisite, judge that prerequisite as if they trigger it at
+  will, and weigh the others at their real likelihood.
+- **Reachable but rare, with bounded impact**, such as a noisy log, a retried
+  request, or a degraded message: Fix when the change is small and local,
+  otherwise Defer and say how rare it is.
+- **Unreachable**: upstream validation, the types, or every existing caller
+  rules the state out. Refute, citing what rules it out. A caller, input, or
+  refactor that does not exist yet is not a trigger.
+- **No failure**: naming, style, a structure the reviewer prefers, or
+  hardening with no trigger. Refute it as a preference, unless a documented
+  repository standard requires the change.
+
+Size the fix to the failure. When the proposed fix adds an abstraction,
+option, configuration flag, retry, validation layer, or defensive branch,
+look for a smaller change that removes the same failure, and refute the
+finding when the only failure the larger fix removes is unreachable.
+
+Reviewers differ in how much they report. GPT-6.2 models such as Sol and
+Astra tend to present plausible hypotheticals and hardening as defects, and to
+propose fixes larger than the failure. Apply the trigger test to every
+finding from every reviewer, and judge each on its trigger rather than its
+source: a finding with a trigger you can name stands, whoever raised it.
+
+Scope is the PR's stated goal. Follow `babysit`'s rule on fixing real defects
+only.
 Pass refutations to the local reviewer in the next round's reconciliation. If
 it contests with new evidence, re-evaluate. If the disagreement survives one exchange,
 keep your position and list it in the report. When a finding recurs after a
