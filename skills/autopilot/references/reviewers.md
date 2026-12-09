@@ -45,7 +45,8 @@ your conclusions. Give it:
   configuration, or deploy state that reaches the failure), and leave out
   problems that need a caller, input, or change that does not exist yet.
   Mark style, naming, structure, and hardening suggestions that remove no
-  reachable failure as non-blocking nits;
+  reachable failure as non-blocking nits, unless a documented repository
+  standard requires them;
 - the output format: a list of findings, each with severity, `file:line`, the
   failure it causes, its trigger and how often real use produces it, the
   smallest fix that removes the failure, and for a Behavior finding the
@@ -69,5 +70,5 @@ that repeats one it now accepts as refuted. When the route cannot continue a
 reviewer's session, start a second reviewer and give it the blind report along
 with the earlier findings.
 
-A round is clean when the blind report and the reconciliation together leave
-no valid in-scope finding without a fix.
+A round is clean when every finding from the blind report and the
+reconciliation has a disposition and every Fix is made.

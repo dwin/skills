@@ -59,9 +59,9 @@ Classify and deduplicate current findings before editing. Report the
 classification briefly and continue valid fixes within existing authorization.
 Ask when a finding expands scope or depends on an unresolved decision.
 
-A finding about security, privacy, authentication or authorization, billing,
-data loss or retention, a migration or schema, or concurrency is never
-dismissed on your judgment alone. Fix it, or put it to the user with your
+A finding that states a failure and concerns security, privacy,
+authentication or authorization, billing, data loss or retention, a migration
+or schema, or concurrency is never dismissed on your judgment alone. Fix it, or put it to the user with your
 evidence and a recommendation.
 
 Use `verifying-claims` whenever a finding's validity depends on state you have

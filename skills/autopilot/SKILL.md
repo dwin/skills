@@ -57,8 +57,8 @@ local", "keep it draft", or "wait for approval".
    findings, as Reviewers describes.
    When step 2 brought in base commits, also have it check how they interact
    with this PR, even in files the PR does not touch. The
-   step is done when a round on the current head is **clean**: no valid
-   in-scope finding is left without a fix. Five rounds without
+   step is done when a round on the current head is **clean**: every finding
+   has a disposition and every Fix is made. Five rounds without
    converging means something structural is wrong: stop and report it.
 5. **Publish.** Push, then use `file-pr` to create or update the PR. Mark it
    ready for review.
@@ -90,7 +90,8 @@ current head's source, deduplicate across reviewers, then give it exactly one
 **disposition**:
 
 - **Fix**: you can state the failure it causes, as concrete input or state
-  that leads to a wrong result, and its trigger passes the test below. Make
+  that leads to a wrong result, and its trigger passes the test below, or it
+  breaks a documented repository standard on a changed line. Make
   the smallest change that removes that failure, and add a test when the
   repository tests that behavior.
 - **Refute**: the failure cannot happen, the claim is wrong, or the finding
@@ -112,7 +113,9 @@ Before a Fix, name the finding's **trigger**: the caller, input,
 configuration, or deploy state in the current code that drives execution to
 the failure, traced from a real entry point such as a route, job, consumer,
 CLI, or public API. Then weigh how often real use produces that trigger
-against what the failure breaks:
+against what the failure breaks. For documentation and agent instructions,
+the trigger is a reader or agent following the text in an existing workflow,
+and the failure is the wrong action it leads to.
 
 - **Reachable and likely**, or reachable with severe impact (security, money,
   data loss or corruption) even when rare: Fix. Input an untrusted party
