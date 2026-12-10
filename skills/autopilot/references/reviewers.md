@@ -36,7 +36,8 @@ your conclusions. Give it:
   or GitHub posts;
 - the pinned base, the head SHA, and the diff command
   (`git diff <base>...<head>`);
-- the task brief or spec, and the repository's standards files;
+- the task brief or spec (including any production data or invariant evidence
+  it cites), and the repository's standards files;
 - an instruction to run `code-review` if the skill is available to it,
   otherwise to review Standards, Spec, and Behavior itself, reporting a
   Behavior finding only when a command it ran shows the failure;
@@ -45,12 +46,20 @@ your conclusions. Give it:
   configuration, or deploy state that reaches the failure, or for
   documentation and instructions a reader or agent following the text), and
   leave out problems that need a caller, input, or change that does not exist
-  yet. A missing requirement is reported with the workflow that needs it.
-  Mark style, naming, structure, and hardening suggestions that remove no
-  reachable failure as non-blocking nits, unless a documented repository
-  standard requires them;
+  yet. Before assigning Blocking or Major severity, assess and state the
+  finding's real-world production likelihood alongside impact — not merely
+  theoretical reachability under artificial fault injection or synthetic data
+  states. Reserve Blocking and Major for realistic production failures (likely,
+  or plausible with severe impact; treat untrusted or attacker-controlled
+  prerequisites as triggered at will). Lower severity to a non-blocking nit, or
+  omit the finding, when it requires chained low-probability faults, artificial
+  fault injection, or data states or transaction schedules ruled out by
+  invariants or production evidence. A missing requirement is reported with the
+  workflow that needs it. Mark style, naming, structure, and hardening
+  suggestions that remove no reachable failure as non-blocking nits, unless a
+  documented repository standard requires them;
 - the output format: a list of findings, each with severity, `file:line`, the
-  failure it causes with its trigger and how often real use produces it (or,
+  failure it causes with its trigger and real-world production likelihood (or,
   for a standards breach, the rule it breaks), the smallest fix, and for a
   Behavior finding the command and its output.
 
@@ -67,8 +76,10 @@ reviewed.
 From the second round on, after the blind report arrives, send the same
 reviewer the previous round's findings, each with its disposition and, for a
 refutation, the evidence. Ask it to mark each one fixed, not fixed, or
-contested with new evidence, and to withdraw any finding in its blind report
-that repeats one it now accepts as refuted. When the route cannot continue a
+contested with new evidence, to accept refutations backed by code invariants or
+production evidence showing effectively zero production likelihood rather than
+inventing chained-fault variants, and to withdraw any finding in its blind
+report that repeats one it now accepts as refuted. When the route cannot continue a
 reviewer's session, start a second reviewer and give it the blind report along
 with the earlier findings.
 
