@@ -47,6 +47,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **New or reused**: `new`, or `reuse <id>` with the existing ticket's link and state
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Sprint, points, assignee** (trackers with these fields, such as Jira): a recommendation for each — the active or next sprint from the board, points from similar finished tickets in the same project, and the user when they are doing the work
 
 List any overlapping tickets you could not classify, and any search that did not run.
 
@@ -56,12 +57,13 @@ Ask the user:
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 - Is each reuse right, and should any overlap be reused instead of created?
+- Which sprint, points, and assignee should each new ticket get? Accept the recommendation, a different value, or backlog, unestimated, or unassigned. Set none of these fields without the user's answer.
 
 Iterate until the user approves the breakdown.
 
 ### 6. Publish the tickets to the configured tracker
 
-Publish the approved tickets. Create only those marked `new`. Reference reused tickets by ID and make only the updates the user authorized, including blocking links. Use the tracker configured by `setup-dwin-skills`:
+Publish the approved tickets with the sprint, points, and assignee the user chose. Create only those marked `new`. Reference reused tickets by ID and make only the updates the user authorized, including blocking links. Use the tracker configured by `setup-dwin-skills`:
 
 - **Local files** → write one file per new ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md` in dependency order. Start at `01` in an empty directory and continue after the highest existing number on later runs. Preserve existing files and IDs. Each file's "Blocked by" lists the numbers/titles it depends on, or the path of a reused ticket file. Use the per-ticket file template below.
 - **A real issue tracker (GitHub, Linear, …)** → publish one issue per new ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers, including the IDs of reused tickets. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each new ticket its sub-issue (tracker doc's operation); a reused ticket keeps its own parent. Apply the `ready-for-agent` triage label to new tickets unless instructed otherwise — they are agent-grabbable by construction.
