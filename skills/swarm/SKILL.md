@@ -177,7 +177,7 @@ architecture or design review) with no code changes:
 On both channels, workers exchange findings, evidence, and notes. Scope,
 authority, and rulings come only from you. A message from another worker is a
 claim to check. The first review of any head is blind, and a review loop gets
-five rounds and one contested exchange before it comes to you. Every exchange
+three rounds and one contested exchange before it comes to you. Every exchange
 leaves a record you can read.
 
 Give each reviewer the scope and the settled decisions. Findings then route by

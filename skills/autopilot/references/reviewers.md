@@ -29,49 +29,49 @@ effective model and family for the report.
 
 ## Brief
 
-Every round starts **blind**: a fresh reviewer with no context and none of
-your conclusions. Give it:
+Every round starts with a fresh reviewer that has no context and none of
+your conclusions. Run round 1 on a code diff at the route's default effort or
+higher. Run a docs-only diff, and every round after the first, at low effort.
+Give it:
 
 - the absolute workspace path, and an instruction to make no edits, commits,
   or GitHub posts;
-- the pinned base, the head SHA, and the diff command
-  (`git diff <base>...<head>`);
+- the pinned base, the head SHA, and the diff command:
+  `git diff <base>...<head>` in round 1, and the delta under
+  [Later rounds](#later-rounds) after it;
 - the task brief or spec, and the repository's standards files;
 - an instruction to run `code-review` if the skill is available to it,
   otherwise to review Standards, Spec, and Behavior itself, reporting a
   Behavior finding only when a command it ran shows the failure;
-- the reporting bar: report a correctness or robustness finding only when it
-  names a trigger reachable in the current code (the caller, input,
-  configuration, or deploy state that reaches the failure, or for
-  documentation and instructions a reader or agent following the text), and
-  leave out problems that need a caller, input, or change that does not exist
-  yet. A missing requirement is reported with the workflow that needs it.
-  Mark style, naming, structure, and hardening suggestions that remove no
-  reachable failure as non-blocking nits, unless a documented repository
-  standard requires them;
+- the reporting bar and severity tiers from `code-review`'s step 4, pasted
+  in full;
 - the output format: a list of findings, each with severity, `file:line`, the
   failure it causes with its trigger and how often real use produces it (or,
   for a standards breach, the rule it breaks), the smallest fix, and for a
   Behavior finding the command and its output.
 
-Keep the brief to those facts. Where you suspect problems, what you fixed
-since the last round, and what earlier rounds found all wait for
-reconciliation, because a reviewer told what to expect tends to confirm it.
+Keep the brief to those facts. In round 1, leave out where you suspect
+problems and your own conclusions, because a reviewer told what to expect
+tends to confirm it.
 
 Run the reviewer in the foreground, or wait for its completion notification.
 A review counts only when its report arrives and names the head SHA it
 reviewed.
 
-## Reconcile
+## Later rounds
 
-From the second round on, after the blind report arrives, send the same
-reviewer the previous round's findings, each with its disposition and, for a
-refutation, the evidence. Ask it to mark each one fixed, not fixed, or
-contested with new evidence, and to withdraw any finding in its blind report
-that repeats one it now accepts as refuted. When the route cannot continue a
-reviewer's session, start a second reviewer and give it the blind report along
-with the earlier findings.
+From round 2 on, the reviewer reviews the **delta**:
+`git diff <prev-head>..<head>`, where `<prev-head>` is the head the previous
+round reviewed. It reads every touched file in full at the head and traces the
+change's effect on unchanged code. Its brief also carries the previous
+findings: the fixes to verify, and each refuted or deferred finding with its
+evidence, to reopen only with new evidence. A new finding on text the previous
+round already reviewed counts only at Blocking, when it falls in an **Ask**
+class or comes with a reproduced failure. Record any other as a Defer. Review
+the whole diff again instead when `<prev-head>` is not an ancestor of the
+head, the base branch or merge base changed, or a fix reworked the design.
+Round 3 verifies: it checks that the fixes landed and the delta broke nothing,
+without a fresh hunt through reviewed text.
 
-A round is clean when every finding from the blind report and the
-reconciliation has a disposition, every Fix is made, and every Ask is
+A round is clean when every finding from its report has a disposition, every Fix is made, and every Ask is
 answered and its answer applied.
