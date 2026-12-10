@@ -18,16 +18,20 @@ someone else.
    - **Cloud agent environments**, such as Cursor cloud agents, Codex cloud,
      or Claude Code on the web, already give each task its own sandbox. Work
      in it; Rift and extra worktrees add nothing there.
-   - **On a local machine**, prefer Rift: load the `rift` skill for its
-     commands. Create from a clean seed checkout, unless the user explicitly
-     requests a snapshot of a current workspace. When Rift is unavailable or
-     blocked, fall back to a Git worktree, then a fresh clone. Read
-     [Isolation](references/isolation.md) for Rift blockers, seeds, and the
-     fallbacks.
+   - **On a local machine**, create a Git worktree from the repository's
+     regular checkout. Use a fresh clone when the task needs its own `.git`,
+     and Rift (load the `rift` skill) only when the user asks for Rift or for
+     a snapshot of a checkout's current state. Read
+     [Isolation](references/isolation.md) for the commands, Rift blockers, and
+     seeds.
 3. Name a new workspace and its branch for the task, and start the branch from
-   the requested base. For an existing PR, fetch its branch and compare it with
-   the workspace HEAD before switching. Report commits that only HEAD has, and
-   keep them on a branch, before checking out the PR branch. Push to that branch
+   the requested base. Place every new worktree or clone at
+   `~/.t3/worktrees/<repo>/<task>`, or under the root the user's instructions
+   name. The folder that holds the regular checkouts, such as `~/Dev/<org>`,
+   keeps exactly one checkout per repository. For an existing PR, fetch its
+   branch and compare it with the workspace HEAD before switching. Report
+   commits that only HEAD has, and keep them on a branch, before checking out
+   the PR branch. Push to that branch
    so the PR updates. A read-only review can use a detached checkout at the
    fetched PR SHA.
 4. Record the source path, base commit, and any inherited staged, unstaged, or
