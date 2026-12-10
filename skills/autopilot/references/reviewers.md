@@ -65,8 +65,7 @@ From round 2 on, the reviewer reviews the **delta**:
 round reviewed. It reads every touched file in full at the head and traces the
 change's effect on unchanged code. Its brief also carries the previous
 findings: the fixes to verify, and each refuted or deferred finding with its
-evidence, to reopen only with new evidence. A new finding on text the previous
-round already reviewed counts only at Blocking, when it falls in an **Ask**
+evidence, to reopen only with new evidence. A regression the delta causes takes the normal dispositions wherever it surfaces. A new finding on previously reviewed text whose behavior the delta leaves unchanged counts only at Blocking, when it falls in an **Ask**
 class or comes with a reproduced failure. Record any other as a Defer. Review
 the whole diff again instead when `<prev-head>` is not an ancestor of the
 head, the base branch or merge base changed, or a fix reworked the design.

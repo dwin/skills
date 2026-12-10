@@ -59,7 +59,7 @@ local", "keep it draft", or "wait for approval".
    with this PR, even in files the PR does not touch. The
    step is done when a round on the current head is **clean**: every finding
    has a disposition, every Fix is made, and every **Ask** is answered and its
-   answer applied. Run three rounds at most. After round 3, push only the
+   answer applied. Run three rounds at most per push. A fix after a push, for CI or new review findings, starts a new gate. After round 3, push only the
    head round 3 reviewed, with deferrals listed in the report. Stop and report
    instead when round 3 needs a fix, leaves an **Ask** unanswered, or leaves a
    disputed Blocking finding in an **Ask** class or with a reproduced
