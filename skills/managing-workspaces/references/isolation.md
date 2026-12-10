@@ -23,9 +23,10 @@ A clean seed checkout avoids all four.
 ## Seed checkouts
 
 A **seed** is a regular clone kept only as a Rift source: on the default
-branch, with no local edits, FIFOs, linked worktrees, or running work. Before
-creating a Rift, `git fetch` in the seed. Fetching updates remote refs without
-touching anyone's files. Then create the Rift and, inside it, branch from the
+branch, with no local edits, FIFOs, linked worktrees, or running work. Each
+repository has one seed, at `~/.t3/seeds/<repo>`. Reuse it for every Rift, and
+clone it there only when it is missing. Before creating a Rift, `git fetch` in
+the seed. Fetching updates remote refs without touching anyone's files. Then create the Rift and, inside it, branch from the
 fetched base:
 
 ```bash
@@ -48,13 +49,13 @@ omits the requested state.
 ## Fallbacks
 
 - **Git worktree.** Run
-  `git worktree add --no-track -b <task-branch> <path> origin/<base>` from a
-  regular checkout. Worktrees share the repository's objects, refs, and stash
-  stack, so a branch checked out in one cannot be checked out in another, and
+  `git worktree add --no-track -b <task-branch> ~/.t3/worktrees/<repo>/<task> origin/<base>`
+  from a regular checkout. Worktrees share the repository's objects, refs, and
+  stash stack, so a branch checked out in one cannot be checked out in another, and
   a bare `git stash` lands where every other worktree can pop it. Set work
   aside with a WIP commit on the task branch instead. A worktree cannot serve
   as a later Rift source.
-- **Fresh clone.** Use `git clone` into a task-named directory, such as one
-  under `/tmp`. Install dependencies with the repository's normal setup.
+- **Fresh clone.** Use `git clone` into `~/.t3/worktrees/<repo>/<task>`.
+  Install dependencies with the repository's normal setup.
 
 State which fallback was used and why Rift was not.

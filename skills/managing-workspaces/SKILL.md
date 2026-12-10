@@ -25,8 +25,11 @@ someone else.
      [Isolation](references/isolation.md) for Rift blockers, seeds, and the
      fallbacks.
 3. Name a new workspace and its branch for the task, and start the branch from
-   the requested base. For an existing PR, fetch its branch and compare it with
-   the workspace HEAD before switching. Report commits that only HEAD has, and
+   the requested base. Place every new worktree or clone at
+   `~/.t3/worktrees/<repo>/<task>`, or under the root the user's instructions
+   name. The folder that holds the regular checkouts, such as `~/Dev/<org>`,
+   keeps exactly one checkout per repository. For an existing PR, fetch its
+   branch and compare it with the workspace HEAD before switching. Report commits that only HEAD has, and
    keep them on a branch, before checking out the PR branch. Push to that branch
    so the PR updates. A read-only review can use a detached checkout at the
    fetched PR SHA.
