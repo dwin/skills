@@ -52,15 +52,18 @@ local", "keep it draft", or "wait for approval".
 4. **Local review.** Choose a reviewer from
    [Reviewers](references/reviewers.md) and have it run `code-review` against
    the pinned base and the current head. Give every finding a disposition (see
-   below). Commit the fixes, validate, and review the whole change again: a
-   fresh reviewer reads the current head blind, then reconciles the earlier
-   findings, as Reviewers describes.
+   below). Commit the fixes, validate, and review again: from round 2 on, a
+   fresh reviewer reviews the delta since the previous round's head and
+   checks the earlier findings, as Reviewers describes.
    When step 2 brought in base commits, also have it check how they interact
    with this PR, even in files the PR does not touch. The
    step is done when a round on the current head is **clean**: every finding
    has a disposition, every Fix is made, and every **Ask** is answered and its
-   answer applied. Five rounds without
-   converging means something structural is wrong: stop and report it.
+   answer applied. Run three rounds at most per push. A fix after a push, for CI or new review findings, starts a new gate. After round 3, push only the
+   head round 3 reviewed, with deferrals listed in the report. Stop and report
+   instead when round 3 needs a fix, leaves an **Ask** unanswered, or leaves a
+   disputed Blocking finding in an **Ask** class or with a reproduced
+   failure.
 5. **Publish.** Push, then use `file-pr` to create or update the PR. Mark it
    ready for review.
 6. **Remote review.** Use `babysit` to monitor CI and reviews, with this
@@ -127,8 +130,10 @@ rule.
   controls a prerequisite, judge that prerequisite as if they trigger it at
   will, and weigh the others at their real likelihood.
 - **Reachable but rare, with bounded impact**, such as a noisy log, a retried
-  request, or a degraded message: Fix when the change is small and local,
-  otherwise Defer and say how rare it is.
+  request, a degraded message, or an instruction a careful agent misreads only
+  in an unusual workflow: Defer and say how rare it is. Such a finding never
+  gets its own commit or review round. Fold a one-line fix in only when a
+  commit for another Fix is already being made.
 - **Unreachable**: upstream validation, the types, or every existing caller
   rules the state out. Refute, citing what rules it out. A caller, input, or
   refactor that does not exist yet is not a trigger.
@@ -149,7 +154,7 @@ source: a finding with a trigger you can name stands, whoever raised it.
 
 Scope is the PR's stated goal. Follow `babysit`'s rule on fixing real defects
 only.
-Pass refutations to the local reviewer in the next round's reconciliation. If
+Pass refutations to the local reviewer in the next round's brief. If
 it contests with new evidence, re-evaluate. If the disagreement survives one exchange,
 keep your position and list it in the report. When a finding recurs after a
 fix, diagnose why the fix missed instead of patching again.

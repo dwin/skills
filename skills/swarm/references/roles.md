@@ -20,7 +20,8 @@ approved private reader, follow the [pre-read check](../SKILL.md#roles).
 Sol for a Claude implementer, Claude Opus 5.5 for a GPT implementer. For a
 named independent architecture or design reviewer, use the model and effort the
 user requested (or fall back to `Planner, second opinion` when no model is
-named). When no other family is reachable and no privacy condition restricts
+named). Run a docs-only review, and every review round after the first, at
+low effort. When no other family is reachable and no privacy condition restricts
 the model, use the implementer's family with a fresh context and say the review
 was same-family.
 
