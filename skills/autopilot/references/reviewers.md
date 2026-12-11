@@ -39,14 +39,15 @@ Give it:
 - the pinned base, the head SHA, and the diff command:
   `git diff <base>...<head>` in round 1, and the delta under
   [Later rounds](#later-rounds) after it;
-- the task brief or spec, and the repository's standards files;
+- the task brief or spec (including any production data or invariant evidence
+  it cites), and the repository's standards files;
 - an instruction to run `code-review` if the skill is available to it,
   otherwise to review Standards, Spec, and Behavior itself, reporting a
   Behavior finding only when a command it ran shows the failure;
 - the reporting bar and severity tiers from `code-review`'s step 4, pasted
   in full;
 - the output format: a list of findings, each with severity, `file:line`, the
-  failure it causes with its trigger and how often real use produces it (or,
+  failure it causes with its trigger and real-world production likelihood (or,
   for a standards breach, the rule it breaks), the smallest fix, and for a
   Behavior finding the command and its output.
 
@@ -65,7 +66,9 @@ From round 2 on, the reviewer reviews the **delta**:
 round reviewed. It reads every touched file in full at the head and traces the
 change's effect on unchanged code. Its brief also carries the previous
 findings: the fixes to verify, and each refuted or deferred finding with its
-evidence, to reopen only with new evidence. A regression the delta causes takes the normal dispositions wherever it surfaces. A new finding on previously reviewed text whose behavior the delta leaves unchanged counts only at Blocking, when it falls in an **Ask**
+evidence, to reopen only with new evidence (accept refutations backed by code
+invariants or production evidence showing effectively zero production
+likelihood rather than inventing chained-fault variants). A regression the delta causes takes the normal dispositions wherever it surfaces. A new finding on previously reviewed text whose behavior the delta leaves unchanged counts only at Blocking, when it falls in an **Ask**
 class or comes with a reproduced failure. Record any other as a Defer. Review
 the whole diff again instead when `<prev-head>` is not an ancestor of the
 head, the base branch or merge base changed, or a fix reworked the design.

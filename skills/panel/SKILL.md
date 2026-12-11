@@ -80,14 +80,26 @@ report the limitation. Record the model and effort the host actually used.
 
 ## Run and report each round
 
-Give all three reviewers the same scope, snapshot, acceptance criteria and
-check results. Ask each to leave files untouched and return findings with
-evidence, impact and suggested fixes.
+Give all three reviewers the same scope, snapshot, acceptance criteria,
+relevant production or invariant evidence when available, and check results.
+Ask each to leave files untouched and return findings with evidence, real-world
+production likelihood, impact, severity, and suggested fixes.
+
+Require reviewers to weigh production likelihood alongside impact before
+assigning Blocking or Major severity or deducting score for a defect: reserve
+Blocking and Major for realistic production failures (treating untrusted or
+attacker-controlled prerequisites as triggered at will), and downgrade to
+non-blocking nits or omit findings that rely on unsupported or contrived fault
+injection, chained low-probability faults, or data states or transaction
+schedules ruled out by invariants or production evidence.
 
 For code review or `panel N`, ask every reviewer for a score out of ten and
 what would change it. For design feedback, collect alternatives and tradeoffs.
 In the thread, identify each reviewer's conclusions, disagreements, and which
-recommendations you accept or decline. Keep changes within the original scope.
+recommendations you accept or decline. Weigh likelihood × impact against fix
+cost when deciding: take cheap, zero-risk local polish, decline architectural
+churn over effectively zero-likelihood edge cases, and keep changes within the
+original scope.
 
 When edits are authorized, apply accepted fixes, rerun relevant checks, and
 start three fresh tasks with the updated snapshot, earlier findings and any
