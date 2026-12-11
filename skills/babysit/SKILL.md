@@ -48,8 +48,8 @@ escalation rule below applies.
 A failure is reachable when you can name its trigger: the caller, input,
 configuration, or deploy state in the current code that produces it. For
 documentation and agent instructions, it is a reader or agent following the
-text in an existing workflow. A caller, change, unsupported or contrived fault
-injection, or data state or transaction schedule ruled out by invariants or
+text in an existing workflow. A caller or change that does not exist yet, unsupported or contrived fault
+injection, or a data state or transaction schedule ruled out by invariants or
 production evidence is not a realistic trigger. Weigh **production likelihood ×
 impact** against fix cost. A plausible severe failure (security, money, data
 loss) earns a fix even when rare; when an untrusted party controls a

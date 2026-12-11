@@ -135,16 +135,17 @@ the PR's goal; a finding outside it is deferred, or asked about under the Ask
 rule.
 
 - **Reachable and likely**, or **plausible in production with severe impact**
-  (security, money, data loss or corruption): Fix. When an untrusted party
-  controls a prerequisite, judge that prerequisite as if they trigger it at
-  will, and weigh the others at their real production likelihood.
-- **Rare or effectively zero likelihood in production** — bounded-impact edge
-  cases (a noisy log, a retried request, a degraded message, or an instruction
-  a careful agent misreads only in an unusual workflow) and scenarios requiring
-  chained low-probability faults, even when theoretical impact touches money or
-  concurrency: Defer and state the low likelihood and fix cost. Such a finding
-  never gets its own commit or review round. Fold cheap, local, zero-risk
-  polish in only when a commit for another Fix is already being made.
+  (security, money, data loss or corruption) even when rare: Fix. When an
+  untrusted party controls a prerequisite, judge that prerequisite as if they
+  trigger it at will, and weigh the others at their real production likelihood.
+- **Bounded-impact rare, or effectively zero likelihood in production** —
+  bounded-impact edge cases (a noisy log, a retried request, a degraded message,
+  or an instruction a careful agent misreads only in an unusual workflow) and
+  scenarios requiring chained low-probability faults, even when theoretical
+  impact touches money or concurrency: Defer and state the low likelihood and
+  fix cost. Such a finding never gets its own commit or review round. Fold
+  cheap, local, zero-risk polish in only when a commit for another Fix is
+  already being made.
 - **Unreachable or ruled out**: upstream validation, types, runtime or
   transaction invariants, every existing caller, or verified production
   evidence (such as confirmed 0-row data states) rules the trigger out.
