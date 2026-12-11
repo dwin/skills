@@ -89,9 +89,9 @@ Require reviewers to weigh production likelihood alongside impact before
 assigning Blocking or Major severity or deducting score for a defect: reserve
 Blocking and Major for realistic production failures (treating untrusted or
 attacker-controlled prerequisites as triggered at will), and downgrade to
-non-blocking nits or omit findings that rely on artificial fault injection,
-chained low-probability faults, or data states or transaction schedules ruled
-out by invariants or production evidence.
+non-blocking nits or omit findings that rely on unsupported or contrived fault
+injection, chained low-probability faults, or data states or transaction
+schedules ruled out by invariants or production evidence.
 
 For code review or `panel N`, ask every reviewer for a score out of ten and
 what would change it. For design feedback, collect alternatives and tradeoffs.

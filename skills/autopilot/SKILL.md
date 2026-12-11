@@ -53,16 +53,19 @@ local", "keep it draft", or "wait for approval".
    [Reviewers](references/reviewers.md) and have it run `code-review` against
    the pinned base and the current head. Give every finding a disposition (see
    below). When the round produces a Fix, commit the fixes, validate, and
-   review the whole change again: a fresh reviewer reads the current head
-   blind, then reconciles the earlier findings, as Reviewers describes. When
-   no Fix is needed on the current head, do not start another round just to
-   re-litigate refuted or effectively zero-likelihood findings.
+   review again: from round 2 on, a fresh reviewer reviews the delta since the
+   previous round's head and checks the earlier findings, as Reviewers
+   describes. When no Fix is needed on the current head, do not start another
+   round just to re-litigate refuted or effectively zero-likelihood findings.
    When step 2 brought in base commits, also have it check how they interact
    with this PR, even in files the PR does not touch. The
    step is done when a round on the current head is **clean**: every finding
    has a disposition, every Fix is made, and every **Ask** is answered and its
-   answer applied. Five rounds without
-   converging means something structural is wrong: stop and report it.
+   answer applied. Run three rounds at most per push. A fix after a push, for CI or new review findings, starts a new gate. After round 3, push only the
+   head round 3 reviewed, with deferrals listed in the report. Stop and report
+   instead when round 3 needs a fix, leaves an **Ask** unanswered, or leaves a
+   disputed Blocking finding in an **Ask** class or with a reproduced
+   failure.
 5. **Publish.** Push, then use `file-pr` to create or update the PR. Mark it
    ready for review.
 6. **Remote review.** Use `babysit` to monitor CI and reviews, with this
@@ -123,7 +126,7 @@ Before a Fix for a failure, name the finding's **trigger**: the caller, input,
 configuration, or deploy state in the current code that drives execution to
 the failure, traced from a real entry point such as a route, job, consumer,
 CLI, or public API. Then weigh **production likelihood × impact** against fix
-cost — not merely theoretical reachability under artificial fault injection or
+cost — not merely theoretical reachability under contrived fault injection or
 synthetic data states. For documentation and agent instructions,
 the trigger is a reader or agent following the text in an existing workflow,
 and the failure is the wrong action it leads to. For a missing requirement,
@@ -136,15 +139,17 @@ rule.
   controls a prerequisite, judge that prerequisite as if they trigger it at
   will, and weigh the others at their real production likelihood.
 - **Rare or effectively zero likelihood in production** — bounded-impact edge
-  cases (a noisy log, a retried request, a degraded message) and scenarios
-  requiring chained low-probability faults, even when theoretical impact
-  touches money or concurrency: Fix only when the change is cheap, local,
-  zero-risk polish; otherwise Defer and state the low likelihood and fix cost.
+  cases (a noisy log, a retried request, a degraded message, or an instruction
+  a careful agent misreads only in an unusual workflow) and scenarios requiring
+  chained low-probability faults, even when theoretical impact touches money or
+  concurrency: Defer and state the low likelihood and fix cost. Such a finding
+  never gets its own commit or review round. Fold cheap, local, zero-risk
+  polish in only when a commit for another Fix is already being made.
 - **Unreachable or ruled out**: upstream validation, types, runtime or
   transaction invariants, every existing caller, or verified production
   evidence (such as confirmed 0-row data states) rules the trigger out.
-  Refute, citing that evidence. A caller, input, artificial fault injection, or
-  refactor that does not exist in real execution is not a trigger.
+  Refute, citing that evidence. A caller, input, unsupported or contrived fault
+  injection, or refactor that does not exist in real execution is not a trigger.
 - **No failure**: naming, style, a structure the reviewer prefers, or
   hardening with no trigger. Refute it as a preference, unless a documented
   repository standard requires the change.
@@ -165,7 +170,7 @@ whoever raised it.
 
 Scope is the PR's stated goal. Follow `babysit`'s rule on fixing real defects
 only.
-Pass refutations to the local reviewer in the next round's reconciliation. If
+Pass refutations to the local reviewer in the next round's brief. If
 it contests with new evidence, re-evaluate. If the disagreement survives one exchange,
 keep your position and list it in the report. When a finding recurs after a
 fix, diagnose why the fix missed instead of patching again.

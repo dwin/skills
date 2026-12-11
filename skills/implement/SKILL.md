@@ -25,6 +25,21 @@ documentation.
 Compare the diff against the requirement and revert anything the work did not
 need.
 
+## Keep the ticket current
+
+When the work has a ticket, propose each tracker update as one line and apply
+it only after the user confirms: the status transition when work starts, a
+comment when a decision or finding changes the plan, and the PR link once one
+exists. When the work needs more than the ticket's acceptance criteria,
+propose splitting the extra into a new linked ticket and keep this ticket's
+scope. Once the work is merged, or deployed when the acceptance criteria
+require it, propose closing the ticket with the evidence: PR, merge commit, or
+rollout check.
+
+Before any update to a ticket assigned to someone else, including a comment,
+ask the user and name the assignee. Leave its status and fields to the
+assignee, and with approval post the proposed change as a comment for them.
+
 ## Deliver
 
 Once done, use `code-review` to review the work.
