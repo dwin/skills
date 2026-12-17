@@ -97,6 +97,15 @@ Use repository-relative paths, portable commands, and shared URLs in PR text
 and committed documentation. Keep workstation-specific evidence paths in local
 notes unless the audience needs them.
 
+## Attach evidence as PR artifacts
+
+When reviewers need evidence the description cannot carry, such as UI
+screenshots, a verification report, or a benchmark, publish it as a GitHub PR
+artifact on the pushed head. Read
+[references/github-pr-artifacts.md](references/github-pr-artifacts.md) before
+publishing. Artifacts are in public preview; when they are unavailable, keep
+the essential evidence in the description and say so.
+
 ## Create or update the PR
 
 - Choose the intended base branch from repository evidence; do not assume it is
