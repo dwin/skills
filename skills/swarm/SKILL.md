@@ -133,6 +133,9 @@ Every kickoff carries:
 - the line "Finish or cancel every job you started before you end your turn";
 - the report format: `PASS`, `ISSUES`, or `BLOCKED`, with the head SHA and the
   evidence;
+- where decisions go: the worker reports open decisions to you, each with what
+  happens today, what each option changes, and its recommendation. You alone
+  ask the user;
 - for an implementer: how its work gets reviewed, and by which model;
 - which workers it may message, and what it may send them;
 - for a lane that feeds another: the path of the handoff note it writes when
@@ -197,6 +200,10 @@ the lane's diff against its scope and the settled decisions, and send back
 anything that crossed either. For a read-only proposal or architecture review
 with no branch diff, verify that the reviewer stayed read-only and answered
 the open questions against the stated constraints.
+
+Settle each open decision you have the authority to settle. Rewrite the rest
+for a user who has not read the lane's report, and ask each one in this thread
+only. Tell the worker the answer.
 
 Check the worker's **effective model and effort** whenever the host exposes
 them (tool response metadata, thread or task status, CLI output headers, or
