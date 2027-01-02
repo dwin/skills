@@ -21,15 +21,15 @@ catalog advertises. Keep the lineup for subsequent rounds when available.
 
 ## T3 Code
 
-Use Claude Opus and Codex GPT Sol at `xhigh`. For the third seat, select the
+Use Claude Opus and Codex GPT Astra at `xhigh`. For the third seat, select the
 first available family in this order:
 
 1. Moonshot Kimi Pro. Look up Cursor first, then the other configured
    providers. Select the newest available Pro release across them, preferring
    Cursor when it offers that release. Use `max` when advertised, otherwise
    the provider default.
-2. Gemini Neon at `high`.
-3. Codex GPT Astra at `xhigh`.
+2. Gemini Neon at `xhigh`.
+3. Codex GPT Sol at `xhigh`.
 
 Record each reviewer's actual model, provider and effort (or `provider default`).
 
@@ -57,17 +57,17 @@ Resolve models from the catalog available to child sessions on this account.
 Use these priorities from left to right:
 
 - **Claude:** latest stable Opus, then Fable.
-- **ChatGPT / Codex:** latest stable Sol, then Astra.
+- **ChatGPT / Codex:** latest stable Astra, then Sol.
 - **Cursor:** latest stable Grok, Gemini Neon, then Opus.
-- **Copilot:** latest stable Sol (use Astra if Sol is unavailable), Gemini
-  Neon, then Opus. If a seat is still open, consider the unused Astra.
+- **Copilot:** latest stable Astra (use Sol if Astra is unavailable), Gemini
+  Neon, then Opus. If a seat is still open, consider the unused Sol.
 - **Other harnesses:** start with the active model, then other distinct
   native models available for code review in the host's recommended order.
 
 Fill up to three seats with distinct current models first. For open seats,
 consider the preceding generation of each listed family in the same order.
 Count aliases for the same model once. For example, Codex can select current
-Sol, current Astra, and the previous Sol. If no preferred family is available,
+Astra, current Sol, and the previous Astra. If no preferred family is available,
 use the other-harness priority above. If the host offers no usable child model,
 report that blocker. If seats remain, cycle through the selected models
 in priority order until there are three independent reviewers. With one
